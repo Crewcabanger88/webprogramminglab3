@@ -1,0 +1,157 @@
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b0f14;
+  color: #e6edf3;
+}
+
+/* ===== WRAPPER ===== */
+.wrapper {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ===== GRID (DESKTOP) ===== */
+.grid {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* ===== BLOCKS ===== */
+header {
+  grid-column: 1 / 4;
+  padding: 20px;
+  background: #0f1620;
+  border-bottom: 1px solid #2a3542;
+}
+
+aside.menu {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  padding: 20px;
+  background: #0c121a;
+  border-right: 1px solid #2a3542;
+}
+
+.top-bar {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  padding: 14px 20px;
+  background: #111b26;
+  border-bottom: 1px solid #2a3542;
+}
+
+main {
+  grid-column: 2;
+  grid-row: 3;
+  padding: 24px;
+}
+
+aside.side {
+  grid-column: 3;
+  grid-row: 3;
+  padding: 20px;
+  background: #0c121a;
+  border-left: 1px solid #2a3542;
+}
+
+footer {
+  grid-column: 1 / 4;
+  padding: 20px;
+  background: #0f1620;
+  border-top: 1px solid #2a3542;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== TEXT ===== */
+h1, h2 {
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* ===== IMAGES (BASE) ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+}
+
+/* ===== DESKTOP IMAGE FIX ===== */
+.hero-img {
+  height: 260px;      /* ← регулируй тут (220–280) */
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ===== MOBILE VERSION (LAB 3) ===== */
+@media (max-width: 768px) {
+
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  aside.menu {
+    grid-column: 1;
+    grid-row: 2;
+    border-right: none;
+    border-bottom: 1px solid #2a3542;
+  }
+
+  .top-bar {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  main {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  aside.side {
+    grid-column: 1;
+    grid-row: 5;
+    border-left: none;
+    border-top: 1px solid #2a3542;
+  }
+
+  footer {
+    grid-column: 1;
+    grid-row: 6;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  /* mobile image already OK — just keep it constrained */
+  main img {
+    max-width: 90vw;
+    max-height: 50vh;
+    object-fit: contain;
+  }
+}
